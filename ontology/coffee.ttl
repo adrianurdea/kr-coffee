@@ -1,0 +1,6 @@
+@prefix : <http://www.example.org/coffee#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://www.example.org/coffee> a owl:Ontology ;
+    rdfs:comment "Coffee knowledge base, KR 2026 Group 19." .
