@@ -1,0 +1,6 @@
+# Expected: INCONSISTENT (report, Fig. 1). A drink cannot be both an Espresso (only espresso shots)
+# and a Latte (some milk); Espresso and Latte are also declared disjoint.
+@prefix : <http://www.example.org/coffee#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+:brokenDrink a owl:NamedIndividual, :Espresso, :Latte .

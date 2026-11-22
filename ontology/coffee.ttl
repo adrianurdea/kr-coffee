@@ -82,7 +82,9 @@
 ###  http://www.example.org/coffee#numberOfShots
 :numberOfShots rdf:type owl:DatatypeProperty ;
                rdfs:subPropertyOf owl:topDataProperty ;
-               rdf:type owl:FunctionalProperty .
+               rdf:type owl:FunctionalProperty ;
+               rdfs:domain :CoffeeDrink ;
+               rdfs:range xsd:integer .
 
 
 ###  http://www.example.org/coffee#servingSizeMl
@@ -405,6 +407,16 @@
             rdfs:subClassOf :CoffeeDrink .
 
 
+###  http://www.example.org/coffee#VeganLatte
+:VeganLatte rdf:type owl:Class ;
+            owl:equivalentClass [ owl:intersectionOf ( :Latte
+                                                       :VeganDrink
+                                                     ) ;
+                                  rdf:type owl:Class
+                                ] ;
+            rdfs:subClassOf :Latte .
+
+
 ###  http://www.example.org/coffee#Water
 :Water rdf:type owl:Class ;
        rdfs:subClassOf :Ingredient .
@@ -425,10 +437,16 @@
         :locatedIn :SouthAmerica .
 
 
+###  http://www.example.org/coffee#EastAfrica
+:EastAfrica rdf:type owl:NamedIndividual ,
+                     :Region ;
+            :locatedIn :Africa .
+
+
 ###  http://www.example.org/coffee#Ethiopia
 :Ethiopia rdf:type owl:NamedIndividual ,
                    :Region ;
-          :locatedIn :Africa .
+          :locatedIn :EastAfrica .
 
 
 ###  http://www.example.org/coffee#SouthAmerica

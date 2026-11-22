@@ -1,0 +1,7 @@
+# Expected: INCONSISTENT (CQ8). A VeganLatte may not contain an animal product, but this one has cow milk.
+@prefix : <http://www.example.org/coffee#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+:dairyVeganLatte a owl:NamedIndividual, :VeganLatte ;
+    :hasMilk :cowMilk3 .
+:cowMilk3 a owl:NamedIndividual, :CowMilk .
