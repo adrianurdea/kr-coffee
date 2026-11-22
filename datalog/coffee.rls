@@ -1,1 +1,53 @@
-% Coffee knowledge base in Datalog -- KR 2026, Group 19
+% KR 2026 - Group 19 - coffee knowledge base in Datalog (Nemo)
+
+% facts
+locatedIn(EastAfrica, Africa) .
+locatedIn(Ethiopia, EastAfrica) .
+locatedIn(Yirgacheffe, Ethiopia) .
+locatedIn(Brazil, SouthAmerica) .
+
+arabica(yirgacheffeBeans) .
+arabica(santosBeans) .
+grownIn(yirgacheffeBeans, Yirgacheffe) .
+grownIn(santosBeans, Brazil) .
+
+oatMilk(oatMilk1) .
+latte(mirunasLatte) .
+hasMilk(mirunasLatte, oatMilk1) .
+hasBean(mirunasLatte, yirgacheffeBeans) .
+hasCaffeineMg(mirunasLatte, 120) .
+
+% test for CQ8: "vegan" latte with cow milk
+claimedVeganLatte(dairyVeganLatte) .
+hasMilk(dairyVeganLatte, cowMilk1) .
+cowMilk(cowMilk1) .
+
+% rules
+milk(?X) :- cowMilk(?X) .
+milk(?X) :- oatMilk(?X) .
+milk(?X) :- soyMilk(?X) .
+animalProduct(?X) :- cowMilk(?X) .
+animalProduct(?X) :- cream(?X) .
+hasIngredient(?D, ?I) :- hasMilk(?D, ?I) .
+coffeeDrink(?D) :- hasIngredient(?D, ?I) .
+coffeeDrink(?D) :- latte(?D) .
+milkBasedDrink(?D) :- hasMilk(?D, ?M), milk(?M) .
+
+% CQ2
+within(?X, ?Y) :- locatedIn(?X, ?Y) .
+within(?X, ?Z) :- within(?X, ?Y), locatedIn(?Y, ?Z) .
+beanFrom(?B, ?R) :- grownIn(?B, ?R) .
+beanFrom(?B, ?Z) :- grownIn(?B, ?R), within(?R, ?Z) .
+eastAfricanBean(?B) :- beanFrom(?B, EastAfrica) .
+
+% CQ5
+containsAnimalProduct(?D) :- hasIngredient(?D, ?I), animalProduct(?I) .
+veganDrink(?D) :- coffeeDrink(?D), ~containsAnimalProduct(?D) .
+
+% CQ8
+violation(?D, animalProductInVeganLatte) :- claimedVeganLatte(?D), containsAnimalProduct(?D) .
+
+@export eastAfricanBean :- csv {} .
+@export milkBasedDrink :- csv {} .
+@export veganDrink :- csv {} .
+@export violation :- csv {} .
