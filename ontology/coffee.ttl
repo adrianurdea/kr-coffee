@@ -341,6 +341,11 @@
 
 ###  http://www.example.org/coffee#Latte
 :Latte rdf:type owl:Class ;
+       owl:equivalentClass [ owl:intersectionOf ( :Latte
+                                                  :VeganDrink
+                                                ) ;
+                             rdf:type owl:Class
+                           ] ;
        rdfs:subClassOf :EspressoBasedDrink ,
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasMilk ;
@@ -484,6 +489,11 @@
                                   rdf:type owl:Class
                                 ] ;
             rdfs:subClassOf :CoffeeDrink .
+
+
+###  http://www.example.org/coffee#VeganLatte
+:VeganLatte rdf:type owl:Class ;
+            rdfs:subClassOf :Latte .
 
 
 ###  http://www.example.org/coffee#Water
