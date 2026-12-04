@@ -121,7 +121,9 @@
 ###  http://www.example.org/coffee#numberOfShots
 :numberOfShots rdf:type owl:DatatypeProperty ;
                rdfs:subPropertyOf owl:topDataProperty ;
-               rdf:type owl:FunctionalProperty .
+               rdf:type owl:FunctionalProperty ;
+               rdfs:domain :CoffeeDrink ;
+               rdfs:range xsd:integer .
 
 
 ###  http://www.example.org/coffee#servingSizeMl
