@@ -1,3 +1,5 @@
+% Write your Nemo program here, or look at the Examples above.
+
 % KR 2026 - Group 19 - coffee knowledge base in Datalog (Nemo)
 
 % facts
@@ -5,17 +7,115 @@ locatedIn(EastAfrica, Africa) .
 locatedIn(Ethiopia, EastAfrica) .
 locatedIn(Yirgacheffe, Ethiopia) .
 locatedIn(Brazil, SouthAmerica) .
+locatedIn(Kenya, EastAfrica) .
+locatedIn(Huila, Colombia) .
+locatedIn(Colombia, SouthAmerica) .
+continent(Africa) .
+country(Ethiopia) .
+country(Kenya) .
+country(Brazil) .
+country(Colombia) .
 
 arabica(yirgacheffeBeans) .
 arabica(santosBeans) .
 grownIn(yirgacheffeBeans, Yirgacheffe) .
 grownIn(santosBeans, Brazil) .
+hasRoast(yirgacheffeBeans, lightRoast) .
+hasProcessing(yirgacheffeBeans, washed) .
+hasRoast(santosBeans, mediumRoast) .
+hasProcessing(santosBeans, natural) .
+
+robusta(conilonBeans) .
+grownIn(conilonBeans, Brazil) .
+hasRoast(conilonBeans, darkRoast) .
+hasProcessing(conilonBeans, natural) .
+
+arabica(huilaSugarcaneDecaf) .
+decafBean(huilaSugarcaneDecaf) .
+grownIn(huilaSugarcaneDecaf, Huila) .
+hasRoast(huilaSugarcaneDecaf, mediumRoast) .
+hasProcessing(huilaSugarcaneDecaf, washed) .
 
 oatMilk(oatMilk1) .
 latte(mirunasLatte) .
 hasMilk(mirunasLatte, oatMilk1) .
 hasBean(mirunasLatte, yirgacheffeBeans) .
 hasCaffeineMg(mirunasLatte, 120) .
+
+numberOfShots(mirunasLatte, 1) .
+madeWith(mirunasLatte, espressoMachine1) .
+hasGrind(mirunasLatte, fineGrind) .
+hasFoam(mirunasLatte, microFoam) .
+
+espresso(mirunasEspresso) .
+madeWith(mirunasEspresso, espressoMachine1) .
+hasIngredient(mirunasEspresso, shot1) .
+espressoShot(shot1) .
+numberOfShots(mirunasEspresso, 1) .
+
+doppio(mirunasDoppio) .
+madeWith(mirunasDoppio, espressoMachine1) .
+numberOfShots(mirunasDoppio, 2) .
+
+americano(mirunasAmericano) .
+madeWith(mirunasAmericano, espressoMachine1) .
+hasIngredient(mirunasAmericano, shot1) .
+hasIngredient(mirunasAmericano, water1) .
+water(water1) .
+numberOfShots(mirunasAmericano, 1) .
+
+cappuccino(mirunasCappuccino) .
+madeWith(mirunasCappuccino, espressoMachine1) .
+hasMilk(mirunasCappuccino, cowMilk1) .
+hasFoam(mirunasCappuccino, thickFoam) .
+numberOfShots(mirunasCappuccino, 1) .
+
+flatWhite(mirunasFlatWhite) .
+madeWith(mirunasFlatWhite, espressoMachine1) .
+hasMilk(mirunasFlatWhite, oatMilk1) .
+hasFoam(mirunasFlatWhite, microFoam) .
+numberOfShots(mirunasFlatWhite, 2) .
+
+mocha(mirunasMocha) .
+madeWith(mirunasMocha, espressoMachine1) .
+hasMilk(mirunasMocha, oatMilk1) .
+hasIngredient(mirunasMocha, cocoa1) .
+cocoa(cocoa1) .
+
+v60Coffee(mirunasV60) .
+madeWith(mirunasV60, v60Dripper1) .
+hasGrind(mirunasV60, mediumGrind) .
+hasIngredient(mirunasV60, water1) .
+
+frenchPressCoffee(mirunasFrenchPress) .
+madeWith(mirunasFrenchPress, frenchPress1) .
+hasGrind(mirunasFrenchPress, coarseGrind) .
+hasBean(mirunasFrenchPress, conilonBeans) .
+
+coldBrew(mirunasColdBrew) .
+madeWith(mirunasColdBrew, frenchPress1) .
+hasGrind(mirunasColdBrew, coarseGrind) .
+
+
+% blend drink for CQ7 (two distinct origin countries)
+filterCoffee(houseBlendCup) .
+madeWith(houseBlendCup, v60Dripper1) .
+hasBean(houseBlendCup, yirgacheffeBeans) .
+hasBean(houseBlendCup, santosBeans) .
+hasGrind(houseBlendCup, mediumGrind) .
+
+filterCoffee(singleOriginDecaf) .
+madeWith(singleOriginDecaf, v60Dripper1) .
+hasBean(singleOriginDecaf, huilaSugarcaneDecaf) .
+
+% n-ary recipe table for CQ1: (roast, grind, brewingKind)
+balancedCombo(lightRoast, mediumGrind, filtration) .
+balancedCombo(mediumRoast, fineGrind, pressureBrewing) .
+balancedCombo(darkRoast, coarseGrind, immersion) .
+
+pressureBrewing(espressoMachine1) .
+filtration(v60Dripper1) .
+immersion(frenchPress1) .
 
 % test for CQ8: "vegan" latte with cow milk
 claimedVeganLatte(dairyVeganLatte) .
@@ -33,6 +133,40 @@ coffeeDrink(?D) :- hasIngredient(?D, ?I) .
 coffeeDrink(?D) :- latte(?D) .
 milkBasedDrink(?D) :- hasMilk(?D, ?M), milk(?M) .
 
+coffeeBean(?B) :- arabica(?B) .
+coffeeBean(?B) :- robusta(?B) .
+brewingMethod(?M) :- pressureBrewing(?M) .
+brewingMethod(?M) :- filtration(?M) .
+brewingMethod(?M) :- immersion(?M) .
+brewingKind(?M, pressureBrewing) :- pressureBrewing(?M) .
+brewingKind(?M, filtration) :- filtration(?M) .
+brewingKind(?M, immersion) :- immersion(?M) .
+
+espressoBasedDrink(?D) :- espresso(?D) .
+espressoBasedDrink(?D) :- doppio(?D) .
+espressoBasedDrink(?D) :- americano(?D) .
+espressoBasedDrink(?D) :- latte(?D) .
+espressoBasedDrink(?D) :- cappuccino(?D) .
+espressoBasedDrink(?D) :- flatWhite(?D) .
+espressoBasedDrink(?D) :- mocha(?D) .
+filterCoffee(?D) :- v60Coffee(?D) .
+brewedCoffee(?D) :- filterCoffee(?D) .
+brewedCoffee(?D) :- frenchPressCoffee(?D) .
+brewedCoffee(?D) :- coldBrew(?D) .
+coffeeDrink(?D) :- espressoBasedDrink(?D) .
+coffeeDrink(?D) :- brewedCoffee(?D) .
+
+pressureBrewedDrink(?D) :- coffeeDrink(?D), madeWith(?D, ?M), pressureBrewing(?M) .
+strongDrink(?D) :- coffeeDrink(?D), numberOfShots(?D, ?N), ?N >= 2 .
+veganLatte(?D) :- latte(?D), veganDrink(?D) .
+
+% CQ1
+balancedExtraction(?D) :-
+    hasBean(?D, ?B), hasRoast(?B, ?R),
+    hasGrind(?D, ?G),
+    madeWith(?D, ?M), brewingKind(?M, ?K),
+    balancedCombo(?R, ?G, ?K) .
+
 % CQ2
 within(?X, ?Y) :- locatedIn(?X, ?Y) .
 within(?X, ?Z) :- within(?X, ?Y), locatedIn(?Y, ?Z) .
@@ -40,14 +174,77 @@ beanFrom(?B, ?R) :- grownIn(?B, ?R) .
 beanFrom(?B, ?Z) :- grownIn(?B, ?R), within(?R, ?Z) .
 eastAfricanBean(?B) :- beanFrom(?B, EastAfrica) .
 
+% CQ3
+beanCategory(?B, arabica) :- arabica(?B) .
+beanCategory(?B, robusta) :- robusta(?B) .
+beanCategory(?B, decaf) :- decafBean(?B) .
+beanCategory(?B, ?R) :- coffeeBean(?B), hasRoast(?B, ?R) .
+beanCategory(?B, ?P) :- coffeeBean(?B), hasProcessing(?B, ?P) .
+
+% CQ4
+matchesRecipe(?D, oneShotMilkMicrofoam) :-
+    numberOfShots(?D, 1), hasMilk(?D, ?M), milk(?M), hasFoam(?D, microFoam) .
+
 % CQ5
 containsAnimalProduct(?D) :- hasIngredient(?D, ?I), animalProduct(?I) .
 veganDrink(?D) :- coffeeDrink(?D), ~containsAnimalProduct(?D) .
 
+% CQ6
+hasRegularBean(?D) :- hasBean(?D, ?B), ~decafBean(?B) .
+caffeineFree(?D) :- hasBean(?D, ?B), ~hasRegularBean(?D) .
+
+% CQ7
+hasOriginCountry(?D, ?C) :- hasBean(?D, ?B), beanFrom(?B, ?C), country(?C) .
+originCount(?D, #count(?C)) :- hasOriginCountry(?D, ?C) .
+singleOrigin(?D) :- originCount(?D, 1) .
+blend(?D) :- originCount(?D, ?N), ?N >= 2 .
+violation(?D, singleOriginAndBlend) :- singleOrigin(?D), blend(?D) .
+
 % CQ8
 violation(?D, animalProductInVeganLatte) :- claimedVeganLatte(?D), containsAnimalProduct(?D) .
+
+% CQ9
+drinkType(?D, cappuccino) :- cappuccino(?D) .
+drinkType(?D, flatWhite) :- flatWhite(?D) .
+drinkType(?D, americano) :- americano(?D) .
+drinkType(?D, v60Coffee) :- v60Coffee(?D) .
+
+difference(?T1, ?T2, foam, ?F1, ?F2) :-
+    drinkType(?D1, ?T1), drinkType(?D2, ?T2),
+    hasFoam(?D1, ?F1), hasFoam(?D2, ?F2),
+    ?F1 != ?F2 .
+
+difference(?T1, ?T2, shots, ?S1, ?S2) :-
+    drinkType(?D1, ?T1), drinkType(?D2, ?T2),
+    numberOfShots(?D1, ?S1), numberOfShots(?D2, ?S2),
+    ?S1 != ?S2 .
+
+difference(?T1, ?T2, brewing, ?K1, ?K2) :-
+    drinkType(?D1, ?T1), drinkType(?D2, ?T2),
+    madeWith(?D1, ?M1), brewingKind(?M1, ?K1),
+    madeWith(?D2, ?M2), brewingKind(?M2, ?K2),
+    ?K1 != ?K2 .
+
+hasWater(?D) :- hasIngredient(?D, ?W), water(?W) .
+
+difference(?T1, ?T2, milk, present, absent) :-
+    drinkType(?D1, ?T1), drinkType(?D2, ?T2),
+    milkBasedDrink(?D1), ~milkBasedDrink(?D2) .
+
+difference(?T1, ?T2, water, present, absent) :-
+    drinkType(?D1, ?T1), drinkType(?D2, ?T2),
+    hasWater(?D1), ~hasWater(?D2) .
+
 
 @export eastAfricanBean :- csv {} .
 @export milkBasedDrink :- csv {} .
 @export veganDrink :- csv {} .
 @export violation :- csv {} .
+@export balancedCombo :- csv {} .
+@export balancedExtraction :- csv {} .
+@export beanCategory :- csv {} .
+@export matchesRecipe :- csv {} .
+@export caffeineFree :- csv {} .
+@export singleOrigin :- csv {} .
+@export blend :- csv {} .
+@export difference :- csv {} .
