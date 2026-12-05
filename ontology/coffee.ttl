@@ -257,8 +257,41 @@
 :BrewingMethod rdf:type owl:Class .
 
 
+###  http://www.example.org/coffee#CaffeineFreeDrink
+:CaffeineFreeDrink rdf:type owl:Class ;
+                   owl:equivalentClass [ owl:intersectionOf ( :CoffeeDrink
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :hasBean ;
+                                                                owl:someValuesFrom :DecafBean
+                                                              ]
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :hasBean ;
+                                                                owl:allValuesFrom :DecafBean
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ] ;
+                   rdfs:subClassOf :CoffeeDrink .
+
+
 ###  http://www.example.org/coffee#Cappuccino
 :Cappuccino rdf:type owl:Class ;
+            owl:equivalentClass [ owl:intersectionOf ( :EspressoBasedDrink
+                                                       [ rdf:type owl:Restriction ;
+                                                         owl:onProperty :hasMilk ;
+                                                         owl:someValuesFrom :Milk
+                                                       ]
+                                                       [ rdf:type owl:Restriction ;
+                                                         owl:onProperty :hasFoam ;
+                                                         owl:hasValue :thickFoam
+                                                       ]
+                                                       [ rdf:type owl:Restriction ;
+                                                         owl:onProperty :numberOfShots ;
+                                                         owl:hasValue 1
+                                                       ]
+                                                     ) ;
+                                  rdf:type owl:Class
+                                ] ;
             rdfs:subClassOf :EspressoBasedDrink ,
                             [ rdf:type owl:Restriction ;
                               owl:onProperty :hasMilk ;
@@ -401,6 +434,22 @@
 
 ###  http://www.example.org/coffee#FlatWhite
 :FlatWhite rdf:type owl:Class ;
+           owl:equivalentClass [ owl:intersectionOf ( :EspressoBasedDrink
+                                                      [ rdf:type owl:Restriction ;
+                                                        owl:onProperty :hasMilk ;
+                                                        owl:someValuesFrom :Milk
+                                                      ]
+                                                      [ rdf:type owl:Restriction ;
+                                                        owl:onProperty :hasFoam ;
+                                                        owl:hasValue :microFoam
+                                                      ]
+                                                      [ rdf:type owl:Restriction ;
+                                                        owl:onProperty :numberOfShots ;
+                                                        owl:hasValue 2
+                                                      ]
+                                                    ) ;
+                                 rdf:type owl:Class
+                               ] ;
            rdfs:subClassOf :EspressoBasedDrink ,
                            [ rdf:type owl:Restriction ;
                              owl:onProperty :hasMilk ;
@@ -440,6 +489,22 @@
 
 ###  http://www.example.org/coffee#Latte
 :Latte rdf:type owl:Class ;
+       owl:equivalentClass [ owl:intersectionOf ( :EspressoBasedDrink
+                                                  [ rdf:type owl:Restriction ;
+                                                    owl:onProperty :hasMilk ;
+                                                    owl:someValuesFrom :Milk
+                                                  ]
+                                                  [ rdf:type owl:Restriction ;
+                                                    owl:onProperty :hasFoam ;
+                                                    owl:hasValue :microFoam
+                                                  ]
+                                                  [ rdf:type owl:Restriction ;
+                                                    owl:onProperty :numberOfShots ;
+                                                    owl:hasValue 1
+                                                  ]
+                                                ) ;
+                             rdf:type owl:Class
+                           ] ;
        rdfs:subClassOf :EspressoBasedDrink ,
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasMilk ;
@@ -512,6 +577,19 @@
                                    rdf:type owl:Class
                                  ] ;
              rdfs:subClassOf :CoffeeBean .
+
+
+###  http://www.example.org/coffee#NonVeganDrink
+:NonVeganDrink rdf:type owl:Class ;
+               owl:equivalentClass [ owl:intersectionOf ( :CoffeeDrink
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty :hasIngredient ;
+                                                            owl:someValuesFrom :AnimalProduct
+                                                          ]
+                                                        ) ;
+                                     rdf:type owl:Class
+                                   ] ;
+               rdfs:subClassOf :CoffeeDrink .
 
 
 ###  http://www.example.org/coffee#OatMilk
@@ -718,9 +796,31 @@
                    :CowMilk .
 
 
+###  http://www.example.org/coffee#dairyLatte
+:dairyLatte rdf:type owl:NamedIndividual ,
+                     :Latte ;
+            :hasMilk :cowMilk1 .
+
+
 ###  http://www.example.org/coffee#darkRoast
 :darkRoast rdf:type owl:NamedIndividual ,
                     :RoastLevel .
+
+
+###  http://www.example.org/coffee#decafBeans1
+:decafBeans1 rdf:type owl:NamedIndividual ,
+                      :Arabica ,
+                      :DecafBean .
+
+
+###  http://www.example.org/coffee#eveningAmericano
+:eveningAmericano rdf:type owl:NamedIndividual ,
+                           :Americano ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasBean ;
+                             owl:allValuesFrom :DecafBean
+                           ] ;
+                  :hasBean :decafBeans1 .
 
 
 ###  http://www.example.org/coffee#fineGrind
@@ -763,10 +863,32 @@
               :hasCaffeineMg 120 .
 
 
+###  http://www.example.org/coffee#mysteryDrink
+:mysteryDrink rdf:type owl:NamedIndividual ,
+                       :EspressoBasedDrink ;
+              :hasFoam :microFoam ;
+              :hasMilk :cowMilk1 ;
+              :numberOfShots 1 .
+
+
 ###  http://www.example.org/coffee#natural
 :natural rdf:type owl:NamedIndividual ,
                   :ProcessingMethod ;
          owl:differentFrom :washed .
+
+
+###  http://www.example.org/coffee#oatLatteComplete
+:oatLatteComplete rdf:type owl:NamedIndividual ,
+                           :Latte ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasIngredient ;
+                             owl:allValuesFrom [ rdf:type owl:Class ;
+                                                 owl:unionOf ( :EspressoShot
+                                                               :OatMilk
+                                                             )
+                                               ]
+                           ] ;
+                  :hasMilk :oatMilk1 .
 
 
 ###  http://www.example.org/coffee#oatMilk1
