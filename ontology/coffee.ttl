@@ -314,6 +314,19 @@
        rdfs:subClassOf :AnimalProduct .
 
 
+###  http://www.example.org/coffee#DarkRoastBean
+:DarkRoastBean rdf:type owl:Class ;
+               owl:equivalentClass [ owl:intersectionOf ( :CoffeeBean
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty :hasRoast ;
+                                                            owl:hasValue :darkRoast
+                                                          ]
+                                                        ) ;
+                                     rdf:type owl:Class
+                                   ] ;
+               rdfs:subClassOf :CoffeeBean .
+
+
 ###  http://www.example.org/coffee#DecafBean
 :DecafBean rdf:type owl:Class ;
            rdfs:subClassOf :CoffeeBean .
@@ -438,6 +451,19 @@
                        ] .
 
 
+###  http://www.example.org/coffee#LightRoastBean
+:LightRoastBean rdf:type owl:Class ;
+                owl:equivalentClass [ owl:intersectionOf ( :CoffeeBean
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty :hasRoast ;
+                                                             owl:hasValue :lightRoast
+                                                           ]
+                                                         ) ;
+                                      rdf:type owl:Class
+                                    ] ;
+                rdfs:subClassOf :CoffeeBean .
+
+
 ###  http://www.example.org/coffee#Milk
 :Milk rdf:type owl:Class ;
       owl:equivalentClass [ rdf:type owl:Class ;
@@ -473,6 +499,19 @@
                          owl:onProperty :hasMilk ;
                          owl:someValuesFrom :Milk
                        ] .
+
+
+###  http://www.example.org/coffee#NaturalBean
+:NaturalBean rdf:type owl:Class ;
+             owl:equivalentClass [ owl:intersectionOf ( :CoffeeBean
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty :hasProcessing ;
+                                                          owl:hasValue :natural
+                                                        ]
+                                                      ) ;
+                                   rdf:type owl:Class
+                                 ] ;
+             rdfs:subClassOf :CoffeeBean .
 
 
 ###  http://www.example.org/coffee#OatMilk
@@ -523,6 +562,23 @@
 ###  http://www.example.org/coffee#SoyMilk
 :SoyMilk rdf:type owl:Class ;
          rdfs:subClassOf :PlantBasedIngredient .
+
+
+###  http://www.example.org/coffee#SpecialityFilterBean
+:SpecialityFilterBean rdf:type owl:Class ;
+                      owl:equivalentClass [ owl:intersectionOf ( :Arabica
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty :hasProcessing ;
+                                                                   owl:hasValue :washed
+                                                                 ]
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty :hasRoast ;
+                                                                   owl:hasValue :lightRoast
+                                                                 ]
+                                                               ) ;
+                                            rdf:type owl:Class
+                                          ] ;
+                      rdfs:subClassOf :CoffeeBean .
 
 
 ###  http://www.example.org/coffee#StrongDrink
@@ -579,6 +635,19 @@
                                                      ) ;
                                   rdf:type owl:Class
                                 ] .
+
+
+###  http://www.example.org/coffee#WashedBean
+:WashedBean rdf:type owl:Class ;
+            owl:equivalentClass [ owl:intersectionOf ( :CoffeeBean
+                                                       [ rdf:type owl:Restriction ;
+                                                         owl:onProperty :hasProcessing ;
+                                                         owl:hasValue :washed
+                                                       ]
+                                                     ) ;
+                                  rdf:type owl:Class
+                                ] ;
+            rdfs:subClassOf :CoffeeBean .
 
 
 ###  http://www.example.org/coffee#Water
@@ -709,6 +778,7 @@
 :santosBeans rdf:type owl:NamedIndividual ,
                       :Arabica ;
              :grownIn :Brazil ;
+             :hasProcessing :natural ;
              :hasRoast :darkRoast .
 
 
@@ -732,7 +802,9 @@
 ###  http://www.example.org/coffee#yirgacheffeBeans
 :yirgacheffeBeans rdf:type owl:NamedIndividual ,
                            :Arabica ;
-                  :grownIn :Yirgacheffe .
+                  :grownIn :Yirgacheffe ;
+                  :hasProcessing :washed ;
+                  :hasRoast :lightRoast .
 
 
 #################################################################
