@@ -1,0 +1,4 @@
+# Expected: INCONSISTENT. A single-origin bean (exactly one origin country) cannot have two origin countries (CQ7).
+@prefix : <http://www.example.org/coffee#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+:fakeSingleOrigin a owl:NamedIndividual, :SingleOriginBean ; :hasOriginCountry :Brazil , :Ethiopia .

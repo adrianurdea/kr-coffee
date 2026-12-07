@@ -1,0 +1,4 @@
+# Expected: INCONSISTENT. Milk, microfoam and one shot are sufficient for a Latte, and Latte and Mocha are disjoint (known side effect of the Latte definition).
+@prefix : <http://www.example.org/coffee#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+:foamyMocha a owl:NamedIndividual, :Mocha ; :hasMilk :oatMilk1 ; :hasFoam :microFoam ; :numberOfShots 1 .
