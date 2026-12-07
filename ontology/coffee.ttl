@@ -778,6 +778,12 @@
         :locatedIn :SouthAmerica .
 
 
+###  http://www.example.org/coffee#Colombia
+:Colombia rdf:type owl:NamedIndividual ,
+                   :Country ;
+          :locatedIn :SouthAmerica .
+
+
 ###  http://www.example.org/coffee#EastAfrica
 :EastAfrica rdf:type owl:NamedIndividual ,
                      :Region ;
@@ -791,6 +797,12 @@
           :locatedIn :EastAfrica .
 
 
+###  http://www.example.org/coffee#Huila
+:Huila rdf:type owl:NamedIndividual ,
+                :Region ;
+       :locatedIn :Colombia .
+
+
 ###  http://www.example.org/coffee#Kenya
 :Kenya rdf:type owl:NamedIndividual ,
                 :Country ;
@@ -799,6 +811,7 @@
 
 ###  http://www.example.org/coffee#SouthAmerica
 :SouthAmerica rdf:type owl:NamedIndividual ,
+                       :Continent ,
                        :Region .
 
 
@@ -819,9 +832,33 @@
                       :GrindSize .
 
 
+###  http://www.example.org/coffee#cocoa1
+:cocoa1 rdf:type owl:NamedIndividual ,
+                 :Cocoa .
+
+
+###  http://www.example.org/coffee#conilonBeans
+:conilonBeans rdf:type owl:NamedIndividual ,
+                       :Robusta ;
+              :grownIn :Brazil ;
+              :hasOriginCountry :Brazil ;
+              :hasProcessing :natural ;
+              :hasRoast :darkRoast .
+
+
 ###  http://www.example.org/coffee#cowMilk1
 :cowMilk1 rdf:type owl:NamedIndividual ,
                    :CowMilk .
+
+
+###  http://www.example.org/coffee#dairyCappuccino
+:dairyCappuccino rdf:type owl:NamedIndividual ,
+                          :Cappuccino ;
+                 :hasBean :santosBeans ;
+                 :hasFoam :thickFoam ;
+                 :hasMilk :cowMilk1 ;
+                 :madeWith :espressoMachine1 ;
+                 :numberOfShots 1 .
 
 
 ###  http://www.example.org/coffee#dairyLatte
@@ -838,7 +875,23 @@
 ###  http://www.example.org/coffee#decafBeans1
 :decafBeans1 rdf:type owl:NamedIndividual ,
                       :Arabica ,
-                      :DecafBean .
+                      :DecafBean ;
+             :grownIn :Huila ;
+             :hasOriginCountry :Colombia ;
+             :hasProcessing :washed ;
+             :hasRoast :mediumRoast .
+
+
+###  http://www.example.org/coffee#decafFilter
+:decafFilter rdf:type owl:NamedIndividual ,
+                      :FilterCoffee ;
+             :hasBean :decafBeans1 ;
+             :madeWith :v60Dripper1 .
+
+
+###  http://www.example.org/coffee#espressoMachine1
+:espressoMachine1 rdf:type owl:NamedIndividual ,
+                           :PressureBrewing .
 
 
 ###  http://www.example.org/coffee#eveningAmericano
@@ -848,12 +901,19 @@
                              owl:onProperty :hasBean ;
                              owl:allValuesFrom :DecafBean
                            ] ;
-                  :hasBean :decafBeans1 .
+                  :hasBean :decafBeans1 ;
+                  :hasIngredient :water1 ;
+                  :madeWith :espressoMachine1 .
 
 
 ###  http://www.example.org/coffee#fineGrind
 :fineGrind rdf:type owl:NamedIndividual ,
                     :GrindSize .
+
+
+###  http://www.example.org/coffee#frenchPress1
+:frenchPress1 rdf:type owl:NamedIndividual ,
+                       :Immersion .
 
 
 ###  http://www.example.org/coffee#houseBlend
@@ -865,7 +925,12 @@
 
 ###  http://www.example.org/coffee#kenyaAABeans
 :kenyaAABeans rdf:type owl:NamedIndividual ,
-                       :Arabica ;
+                       :Arabica ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasOriginCountry ;
+                         owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                         owl:onClass :Country
+                       ] ;
               :hasOriginCountry :Kenya .
 
 
@@ -912,6 +977,16 @@
          owl:differentFrom :washed .
 
 
+###  http://www.example.org/coffee#oatFlatWhite
+:oatFlatWhite rdf:type owl:NamedIndividual ,
+                       :FlatWhite ;
+              :hasBean :kenyaAABeans ;
+              :hasFoam :microFoam ;
+              :hasMilk :oatMilk1 ;
+              :madeWith :espressoMachine1 ;
+              :numberOfShots 2 .
+
+
 ###  http://www.example.org/coffee#oatLatteComplete
 :oatLatteComplete rdf:type owl:NamedIndividual ,
                            :Latte ,
@@ -931,12 +1006,51 @@
                    :OatMilk .
 
 
+###  http://www.example.org/coffee#oatMocha
+:oatMocha rdf:type owl:NamedIndividual ,
+                   :Mocha ;
+          :hasIngredient :cocoa1 ;
+          :hasMilk :oatMilk1 ;
+          :madeWith :espressoMachine1 .
+
+
+###  http://www.example.org/coffee#plainColdBrew
+:plainColdBrew rdf:type owl:NamedIndividual ,
+                        :ColdBrew ;
+               :hasGrind :coarseGrind ;
+               :madeWith :frenchPress1 .
+
+
+###  http://www.example.org/coffee#robustaFrenchPress
+:robustaFrenchPress rdf:type owl:NamedIndividual ,
+                             :FrenchPressCoffee ;
+                    :hasBean :conilonBeans ;
+                    :hasGrind :coarseGrind ;
+                    :madeWith :frenchPress1 .
+
+
 ###  http://www.example.org/coffee#santosBeans
 :santosBeans rdf:type owl:NamedIndividual ,
                       :Arabica ;
              :grownIn :Brazil ;
+             :hasOriginCountry :Brazil ;
              :hasProcessing :natural ;
              :hasRoast :darkRoast .
+
+
+###  http://www.example.org/coffee#santosDoppio
+:santosDoppio rdf:type owl:NamedIndividual ,
+                       :Doppio ;
+              :hasBean :santosBeans ;
+              :hasGrind :fineGrind ;
+              :hasIngredient :shot1 ;
+              :madeWith :espressoMachine1 ;
+              :numberOfShots 2 .
+
+
+###  http://www.example.org/coffee#shot1
+:shot1 rdf:type owl:NamedIndividual ,
+                :EspressoShot .
 
 
 ###  http://www.example.org/coffee#testEspresso
@@ -951,17 +1065,37 @@
                     :FoamType .
 
 
+###  http://www.example.org/coffee#v60Dripper1
+:v60Dripper1 rdf:type owl:NamedIndividual ,
+                      :Filtration .
+
+
 ###  http://www.example.org/coffee#washed
 :washed rdf:type owl:NamedIndividual ,
                  :ProcessingMethod .
+
+
+###  http://www.example.org/coffee#water1
+:water1 rdf:type owl:NamedIndividual ,
+                 :Water .
 
 
 ###  http://www.example.org/coffee#yirgacheffeBeans
 :yirgacheffeBeans rdf:type owl:NamedIndividual ,
                            :Arabica ;
                   :grownIn :Yirgacheffe ;
+                  :hasOriginCountry :Ethiopia ;
                   :hasProcessing :washed ;
                   :hasRoast :lightRoast .
+
+
+###  http://www.example.org/coffee#yirgacheffeV60
+:yirgacheffeV60 rdf:type owl:NamedIndividual ,
+                         :V60Coffee ;
+                :hasBean :yirgacheffeBeans ;
+                :hasGrind :mediumGrind ;
+                :hasIngredient :water1 ;
+                :madeWith :v60Dripper1 .
 
 
 #################################################################
@@ -1026,6 +1160,15 @@
 
 [ rdf:type owl:AllDifferent ;
   owl:distinctMembers ( :Brazil
+                        :Colombia
+                        :Ethiopia
+                        :Kenya
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Brazil
                         :Ethiopia
                         :Kenya
                       )
@@ -1049,89 +1192,3 @@
 
 
 ###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
-
-#################################################################
-#    Shared data: the same individuals are used in the Datalog program
-#################################################################
-
-# Regions
-:SouthAmerica rdf:type :Continent .
-:Colombia rdf:type owl:NamedIndividual , :Country ;
-          :locatedIn :SouthAmerica .
-:Huila rdf:type owl:NamedIndividual , :Region ;
-       :locatedIn :Colombia .
-[ rdf:type owl:AllDifferent ;
-  owl:distinctMembers ( :Brazil :Colombia :Ethiopia :Kenya )
-] .
-
-# Every bean gets an origin country
-:yirgacheffeBeans :hasOriginCountry :Ethiopia .
-:santosBeans :hasOriginCountry :Brazil .
-:decafBeans1 :grownIn :Huila ;
-             :hasOriginCountry :Colombia ;
-             :hasRoast :mediumRoast ;
-             :hasProcessing :washed .
-:conilonBeans rdf:type owl:NamedIndividual , :Robusta ;
-              :grownIn :Brazil ;
-              :hasOriginCountry :Brazil ;
-              :hasRoast :darkRoast ;
-              :hasProcessing :natural .
-
-# Brewing equipment and shared ingredients
-:espressoMachine1 rdf:type owl:NamedIndividual , :PressureBrewing .
-:v60Dripper1 rdf:type owl:NamedIndividual , :Filtration .
-:frenchPress1 rdf:type owl:NamedIndividual , :Immersion .
-:shot1 rdf:type owl:NamedIndividual , :EspressoShot .
-:water1 rdf:type owl:NamedIndividual , :Water .
-:cocoa1 rdf:type owl:NamedIndividual , :Cocoa .
-
-:eveningAmericano :hasIngredient :water1 ;
-                  :madeWith :espressoMachine1 .
-
-# One drink for every drink class that had no individual yet
-:santosDoppio rdf:type owl:NamedIndividual , :Doppio ;
-              :madeWith :espressoMachine1 ;
-              :hasIngredient :shot1 ;
-              :hasBean :santosBeans ;
-              :hasGrind :fineGrind ;
-              :numberOfShots 2 .
-:dairyCappuccino rdf:type owl:NamedIndividual , :Cappuccino ;
-                 :madeWith :espressoMachine1 ;
-                 :hasMilk :cowMilk1 ;
-                 :hasFoam :thickFoam ;
-                 :hasBean :santosBeans ;
-                 :numberOfShots 1 .
-:oatFlatWhite rdf:type owl:NamedIndividual , :FlatWhite ;
-              :madeWith :espressoMachine1 ;
-              :hasMilk :oatMilk1 ;
-              :hasFoam :microFoam ;
-              :hasBean :kenyaAABeans ;
-              :numberOfShots 2 .
-:oatMocha rdf:type owl:NamedIndividual , :Mocha ;
-          :madeWith :espressoMachine1 ;
-          :hasMilk :oatMilk1 ;
-          :hasIngredient :cocoa1 .
-:yirgacheffeV60 rdf:type owl:NamedIndividual , :V60Coffee ;
-                :madeWith :v60Dripper1 ;
-                :hasIngredient :water1 ;
-                :hasBean :yirgacheffeBeans ;
-                :hasGrind :mediumGrind .
-:robustaFrenchPress rdf:type owl:NamedIndividual , :FrenchPressCoffee ;
-                    :madeWith :frenchPress1 ;
-                    :hasBean :conilonBeans ;
-                    :hasGrind :coarseGrind .
-:plainColdBrew rdf:type owl:NamedIndividual , :ColdBrew ;
-               :madeWith :frenchPress1 ;
-               :hasGrind :coarseGrind .
-
-# Decaf drink without a closure axiom (compare with eveningAmericano, CQ6)
-:decafFilter rdf:type owl:NamedIndividual , :FilterCoffee ;
-             :madeWith :v60Dripper1 ;
-             :hasBean :decafBeans1 .
-
-# Closure: kenyaAABeans has at most one origin country, so it can be classified as SingleOriginBean (CQ7)
-:kenyaAABeans rdf:type [ rdf:type owl:Restriction ;
-                         owl:onProperty :hasOriginCountry ;
-                         owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                         owl:onClass :Country
-                       ] .
