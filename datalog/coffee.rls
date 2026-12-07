@@ -137,11 +137,11 @@ filterCoffee(decafFilter) .
 madeWith(decafFilter, v60Dripper1) .
 hasBean(decafFilter, decafBeans1) .
 
-% n-ary recipe table for CQ1: (roast, grind, brewingKind)
-balancedCombo(lightRoast, mediumGrind, filtration) .
+% n-ary recipe table for CQ1: (roast, grind, brewingKind), same combinations as BalancedExtraction in OWL
 balancedCombo(mediumRoast, fineGrind, pressureBrewing) .
-balancedCombo(darkRoast, coarseGrind, immersion) .
-
+balancedCombo(darkRoast, fineGrind, pressureBrewing) .
+balancedCombo(lightRoast, mediumGrind, filtration) .
+balancedCombo(mediumRoast, mediumGrind, filtration) .
 
 % test for CQ8: "vegan" latte with cow milk
 claimedVeganLatte(dairyVeganLatte) .
@@ -200,10 +200,14 @@ veganLatte(?D) :- latte(?D), veganDrink(?D) .
 
 % CQ1
 balancedExtraction(?D) :-
+    coffeeDrink(?D),
     hasBean(?D, ?B), hasRoast(?B, ?R),
     hasGrind(?D, ?G),
     madeWith(?D, ?M), brewingKind(?M, ?K),
     balancedCombo(?R, ?G, ?K) .
+balancedExtraction(?D) :-
+    coffeeDrink(?D), hasGrind(?D, coarseGrind),
+    madeWith(?D, ?M), immersion(?M) .
 
 % CQ2
 within(?X, ?Y) :- locatedIn(?X, ?Y) .
@@ -219,13 +223,18 @@ beanCategory(?B, decaf) :- decafBean(?B) .
 beanCategory(?B, ?R) :- coffeeBean(?B), hasRoast(?B, ?R) .
 beanCategory(?B, ?P) :- coffeeBean(?B), hasProcessing(?B, ?P) .
 
-% CQ4
-matchesRecipe(?D, oneShotMilkMicrofoam) :-
-    numberOfShots(?D, 1), hasMilk(?D, ?M), milk(?M), hasFoam(?D, microFoam) .
+% CQ4: classify a drink from its description (the equivalence axioms in the ontology)
+latte(?D) :- espressoBasedDrink(?D), hasMilk(?D, ?M), milk(?M),
+    hasFoam(?D, microFoam), numberOfShots(?D, 1) .
+cappuccino(?D) :- espressoBasedDrink(?D), hasMilk(?D, ?M), milk(?M),
+    hasFoam(?D, thickFoam), numberOfShots(?D, 1) .
+flatWhite(?D) :- espressoBasedDrink(?D), hasMilk(?D, ?M), milk(?M),
+    hasFoam(?D, microFoam), numberOfShots(?D, 2) .
 
 % CQ5
 containsAnimalProduct(?D) :- hasIngredient(?D, ?I), animalProduct(?I) .
 veganDrink(?D) :- coffeeDrink(?D), ~containsAnimalProduct(?D) .
+nonVeganDrink(?D) :- coffeeDrink(?D), containsAnimalProduct(?D) .
 
 % CQ6
 hasRegularBean(?D) :- hasBean(?D, ?B), ~decafBean(?B) .
@@ -245,18 +254,23 @@ drinkType(?D, cappuccino) :- cappuccino(?D) .
 drinkType(?D, flatWhite) :- flatWhite(?D) .
 drinkType(?D, americano) :- americano(?D) .
 drinkType(?D, v60Coffee) :- v60Coffee(?D) .
+comparedPair(cappuccino, flatWhite) .
+comparedPair(americano, v60Coffee) .
 
 difference(?T1, ?T2, foam, ?F1, ?F2) :-
+    comparedPair(?T1, ?T2),
     drinkType(?D1, ?T1), drinkType(?D2, ?T2),
     hasFoam(?D1, ?F1), hasFoam(?D2, ?F2),
     ?F1 != ?F2 .
 
 difference(?T1, ?T2, shots, ?S1, ?S2) :-
+    comparedPair(?T1, ?T2),
     drinkType(?D1, ?T1), drinkType(?D2, ?T2),
     numberOfShots(?D1, ?S1), numberOfShots(?D2, ?S2),
     ?S1 != ?S2 .
 
 difference(?T1, ?T2, brewing, ?K1, ?K2) :-
+    comparedPair(?T1, ?T2),
     drinkType(?D1, ?T1), drinkType(?D2, ?T2),
     madeWith(?D1, ?M1), brewingKind(?M1, ?K1),
     madeWith(?D2, ?M2), brewingKind(?M2, ?K2),
@@ -265,23 +279,30 @@ difference(?T1, ?T2, brewing, ?K1, ?K2) :-
 hasWater(?D) :- hasIngredient(?D, ?W), water(?W) .
 
 difference(?T1, ?T2, milk, present, absent) :-
+    comparedPair(?T1, ?T2),
     drinkType(?D1, ?T1), drinkType(?D2, ?T2),
     milkBasedDrink(?D1), ~milkBasedDrink(?D2) .
 
 difference(?T1, ?T2, water, present, absent) :-
+    comparedPair(?T1, ?T2),
     drinkType(?D1, ?T1), drinkType(?D2, ?T2),
     hasWater(?D1), ~hasWater(?D2) .
 
 
-@export eastAfricanBean :- csv {} .
 @export milkBasedDrink :- csv {} .
-@export veganDrink :- csv {} .
-@export violation :- csv {} .
-@export balancedCombo :- csv {} .
+@export pressureBrewedDrink :- csv {} .
+@export strongDrink :- csv {} .
 @export balancedExtraction :- csv {} .
+@export eastAfricanBean :- csv {} .
 @export beanCategory :- csv {} .
-@export matchesRecipe :- csv {} .
+@export latte :- csv {} .
+@export cappuccino :- csv {} .
+@export flatWhite :- csv {} .
+@export veganDrink :- csv {} .
+@export nonVeganDrink :- csv {} .
+@export veganLatte :- csv {} .
 @export caffeineFree :- csv {} .
 @export singleOrigin :- csv {} .
 @export blend :- csv {} .
+@export violation :- csv {} .
 @export difference :- csv {} .
